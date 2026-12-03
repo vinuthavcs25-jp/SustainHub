@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import date
 import sqlite3, os, sys, getpass
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='.')
 app.secret_key = os.environ.get('SUSTAINHUB_SECRET_KEY', 'change-this-dev-secret-before-deployment')
 app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
 BASE_DIR = Path(__file__).resolve().parent
